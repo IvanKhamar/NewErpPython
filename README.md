@@ -113,16 +113,3 @@ uv run python -m newerp.consumer                           # print order events 
 uv run python tools/check_live.py schema                   # real database vs db/reconstructed.sql (read-only)
 uv run python tools/check_live.py integrations             # one read-only call to each service with a key
 ```
-
-## Learning roadmap
-
-The port itself is done with Claude Code, phase by phase. This list is the author's own learning plan for the stack.
-
-- [ ] AsyncIO: event loop, coroutines, `await`, `asyncio.gather`, why `time.sleep` blocks everything
-- [ ] FastAPI: path/query params, Pydantic models, dependencies, error handling (ProblemDetails like .NET)
-- [ ] SQLAlchemy models for orders and stock (database-first, matching `db/*.sql`), 2–3 endpoints from the contract
-- [ ] pytest: tests for own endpoints; Dockerfile for the API
-- [ ] Celery: waybill or XML feed generation as a background task with retry
-- [ ] Kafka: publish "order created" events (aiokafka)
-- [ ] Django + DRF tutorial: compare with FastAPI
-- [ ] Interview prep: tell the project story out loud in English
